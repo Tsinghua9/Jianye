@@ -1,0 +1,81 @@
+/* Both WebKit views use the same fixed page metrics. */
+.sheet, .sheet * { box-sizing:border-box; }
+.sheet {
+  --ink:#202938;
+  --muted:#535f70;
+  --tint:color-mix(in srgb, var(--c) 11%, white);
+  width:794px; height:1123px; padding:var(--pad); background:white; color:var(--ink);
+  font:var(--size)/var(--lh) "PingFang SC","Helvetica Neue",Arial,sans-serif;
+  text-align:left; overflow:hidden; -webkit-text-size-adjust:none; overflow-wrap:anywhere;
+  white-space:normal; flex-shrink:0; letter-spacing:0; word-break:normal;
+}
+.sheet.scholar, .sheet.serif { font-family:"Songti SC","STSong","Times New Roman",serif }
+.sheet.sans {font-family:"PingFang SC","Helvetica Neue",Arial,sans-serif}
+.sheet .flow {display:flex;flex-direction:column;width:100%}
+.sheet .ic {flex:none; vertical-align:middle; display:block}
+.sheet .intro {display:flex;align-items:center;justify-content:space-between; gap:25px; margin-bottom:4px}
+.sheet .bio {min-width:0;flex:1}
+.sheet .full-name {font-size:2.28em; font-weight:700; letter-spacing:.09em;line-height:1.35;color:#152134}
+.sheet .job {font-size:1.12em;line-height:1.5;margin-top:6px;font-weight:500}
+.sheet .job span {font-weight:400}
+.sheet .contacts {display:flex;align-items:center;gap:5px 21px;flex-wrap:wrap; margin-top:12px;color:#374354;font-size:.94em}
+.sheet .contacts span {display:flex;align-items:center;gap:6px;min-width:0;max-width:100%}
+.sheet .contacts svg {color:var(--c)}
+.sheet .extra {margin-top:4px;font-size:.94em;color:var(--muted);white-space:pre-line}
+.sheet .portrait,.crop-window {display:block;position:relative;overflow:hidden;background:#f3f4f7;isolation:isolate}
+.sheet .portrait {width:87px;height:116px;border-radius:3px;flex:none}
+.portrait img,.crop-window img {position:absolute;display:block;max-width:none;pointer-events:none;user-select:none}
+.sheet .chunk {display:block; padding-top:var(--gap)}
+.sheet .flow>.chunk:first-child {padding-top:0}
+.sheet .topic {display:flex;align-items:center;gap:11px;font-size:1.25em;line-height:1.48;font-weight:700;color:var(--c);letter-spacing:.045em; margin-bottom:8px}
+.sheet .topic:before {content:'';width:4px;height:1em;flex:none;background:var(--c)}
+.sheet .topic:after {content:'';height:1px;background:color-mix(in srgb, var(--c) 44%, white);flex:1}
+.sheet .row {display:flex;flex-direction:column}
+.sheet .row+.row {padding-top:calc(var(--gap)*.55)}
+.sheet .row+.row.brief {padding-top:calc(var(--gap)*.22)}
+.sheet .headline {display:flex;align-items:baseline;flex-wrap:wrap;gap:1px 17px;line-height:1.55}
+.sheet .headline strong {font-size:1.07em;font-weight:650;color:#172236}
+.sheet .headline .date {font-variant-numeric:tabular-nums;color:#354151; margin-left:auto;font-size:.96em}
+.sheet .headline .sub {color:#394455}
+.sheet .line {white-space:pre-wrap;color:#343f4d;padding-top:3px}
+.sheet .line b {font-weight:600;color:#26313f}
+.sheet .bullet {position:relative;padding-left:1.16em}
+.sheet .bullet:before {content:'•';position:absolute;left:.16em;top:3px;color:var(--c)}
+.sheet .brief .headline {column-gap:12px}
+.sheet .brief .headline strong {font-size:1em;font-weight:530}
+.sheet .skill .headline {display:block}
+.sheet .skill strong {font-weight:600!important}
+.sheet .article .headline strong {flex:1 1 70%}
+.sheet .article .sub {flex-basis:100%;order:2}
+.sheet .continued:before {visibility:hidden}
+.sheet.minimal .intro, .sheet.scholar .intro {text-align:center}
+.sheet.minimal .intro .portrait {order:-1;border-radius:50%;width:105px;height:105px}
+.sheet.minimal .contacts,.sheet.scholar .contacts {justify-content:center}
+.sheet.minimal .job,.sheet.scholar .job {color:var(--c);font-weight:500}
+.sheet.minimal .role-label,.sheet.column .role-label,.sheet.scholar .role-label {display:none}
+.sheet.minimal .intro {border-bottom:2px solid var(--c);padding-bottom:18px}
+.sheet.minimal .topic:before,.sheet.minimal .topic:after,.sheet.column .topic:before,.sheet.column .topic:after,.sheet.scholar .topic:before,.sheet.scholar .topic:after{display:none}
+.sheet.minimal .topic {letter-spacing:.14em;border-bottom:1px solid #d6dbe1;padding-bottom:4px;font-size:1.13em}
+.sheet.minimal .topic,.sheet.minimal .full-name {color:var(--c)}
+.sheet.column .intro {margin:calc(-1 * var(--pad)) calc(-1 * var(--pad)) 6px;padding:calc(var(--pad) * .72) var(--pad);background:var(--c);color:white}
+.sheet.column .intro * {color:white}
+.sheet.column .portrait {order:-1;border-radius:5px}
+.sheet.column .chunk {display:flex; gap:23px}
+.sheet.column .topic {width:105px; flex:none;align-self:flex-start;font-size:1.13em;line-height:1.6;padding-top:4px;border-top:2px solid var(--c)}
+.sheet.column .entries {flex:1;min-width:0}
+.sheet.column .headline {column-gap:10px}
+.sheet.column .headline .sub {order:2;flex-basis:100%}
+.sheet.column .skill .headline .sub {display:inline}
+.sheet.scholar .intro {border-bottom:3px double var(--c);padding-bottom:14px}
+.sheet.scholar .topic {background:var(--tint);padding:2px 11px;font-size:1.16em;letter-spacing:.11em}
+.sheet.scholar .full-name {color:var(--c)}
+.sheet.scholar .headline .date {order:-1;width:149px;flex:none;margin:0;color:var(--c)}
+.sheet.scholar .headline strong {flex:1}
+.sheet.scholar .headline {gap:3px 9px}
+.sheet.scholar .headline .date~.sub {text-align:right}
+.sheet.scholar .article .headline .sub {text-align:left}
+.sheet.scholar .headline .date~strong {min-width:44%}
+
+.sheet .headline .date {order:1}
+.sheet .article .headline .date {order:1}
+.sheet.scholar .headline .date {order:-1}
